@@ -15,7 +15,7 @@
  * tramite la finestra di dialogo (elenco "allowedImages").
  */
 
-const { app, BrowserWindow, ipcMain, dialog, shell, screen } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, dialog, shell, screen } = require('electron');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -532,7 +532,30 @@ function registerHandlers() {
 /* Avvio                                                               */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Tastiera delle finestre: zoom con Ctrl + e Ctrl −, Ctrl 0 per tornare al 100%, F11 schermo intero.
+ * Sostituisce il menu automatico di Electron, che era in inglese e con "Reload" faceva perdere
+ * l'analisi non salvata. Copia, incolla e annulla funzionano già da soli.
+ */
+function bindKeys(win) {
+  win.webContents.on('before-input-event', (event, input) => {
+    if (input.type !== 'keyDown' || input.alt) return;
+    const wc = win.webContents; const ctrl = input.control || input.meta;
+    if (input.key === 'F11') { if (!input.isAutoRepeat) win.setFullScreen(!win.isFullScreen()); }
+    else if (ctrl && (input.key === '+' || input.key === '=')) wc.setZoomLevel(Math.min(5, wc.getZoomLevel() + 0.5));
+    else if (ctrl && (input.key === '-' || input.key === '_')) wc.setZoomLevel(Math.max(-3, wc.getZoomLevel() - 0.5));
+    else if (ctrl && input.key === '0') wc.setZoomLevel(0);
+    else if (!app.isPackaged && input.key === 'F12') wc.toggleDevTools(); // solo durante lo sviluppo
+    else return;
+    event.preventDefault();
+  });
+}
+
 app.whenReady().then(() => {
+  if (process.platform !== 'darwin') { // su Mac il menu sta fuori dalla finestra e serve per copia e incolla
+    Menu.setApplicationMenu(null);
+    app.on('browser-window-created', (_e, win) => bindKeys(win));
+  }
   settings = loadSettings();
 
   // Primo avvio: si prova a trovare ASTAP nei percorsi abituali.

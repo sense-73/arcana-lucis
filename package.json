@@ -1,7 +1,7 @@
 {
   "name": "al",
   "productName": "a.l. arcana lucis",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Report visivi dei fenomeni fisici nelle foto astronomiche",
   "main": "main/main.js",
   "scripts": {
