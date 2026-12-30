@@ -22,11 +22,13 @@ a.l. arcana lucis è un programma gratuito per Windows, dedicato a chi fotografa
 
 ## Installazione
 
-Serve un computer con Windows a 64 bit.
+Serve un computer con Windows 10 o 11 a 64 bit.
 
-1. Apri la pagina dell'[ultima versione](../../releases/latest) e scarica il file `arcana-lucis-installa-….exe`.
+1. Apri la pagina dell'[ultima versione](../../releases/latest) e scarica il file `arcana-lucis-installa-….exe` (circa 240 MB).
 2. Aprilo: l'installazione parte da sola e crea un'icona sul desktop.
 3. Se compare **"PC protetto da Windows"**, premi **Ulteriori informazioni** e poi **Esegui comunque**. Windows mostra questo avviso con i programmi che non hanno una firma digitale a pagamento. Fallo solo se hai scaricato il file da questa pagina.
+
+Quando esce una versione nuova l'app te lo dice all'avvio, e la installa solo se accetti.
 
 Al primo avvio un breve tutorial ti accompagna nella prima analisi, con una foto di esempio.
 
@@ -56,7 +58,7 @@ npm start
 | `data/` | Cataloghi inclusi |
 | `strumenti/` | Script che preparano alcuni dei cataloghi |
 
-Il catalogo delle stelle più deboli (`stelle-14.pack`) è facoltativo e troppo grande per stare qui: migliora il riconoscimento dei campi stretti.
+Il catalogo delle stelle più deboli (`stelle-14.pack`) è troppo grande per stare qui: è già nell'installatore, e si trova tra i file dell'[ultima versione](../../releases/latest). Va copiato in `data/`. Senza, l'app funziona lo stesso, ma riconosce meno bene i campi stretti.
 
 ## Licenza
 

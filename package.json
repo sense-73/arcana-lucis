@@ -36,8 +36,12 @@
       "src/**/*",
       "data/*.json",
       "data/*.gz",
+      "data/stelle-14.pack",
       "assets/**/*",
       "package.json"
+    ],
+    "asarUnpack": [
+      "data/stelle-14.pack"
     ],
     "extraFiles": [
       {
@@ -53,7 +57,11 @@
       "it",
       "en-US"
     ],
-    "publish": null,
+    "publish": {
+      "provider": "github",
+      "owner": "sense-73",
+      "repo": "arcana-lucis"
+    },
     "toolsets": {
       "winCodeSign": "1.1.0"
     },

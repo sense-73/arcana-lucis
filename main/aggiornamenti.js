@@ -6,10 +6,9 @@
  * Aggiornamenti dell'app installata. All'avvio controlla se è uscita una versione nuova,
  * lo dice all'utente e, solo se lui accetta, la scarica e la installa.
  *
- * Per ora è SPENTO. Si accende da solo quando in package.json, alla voce build.publish,
- * si indica la pagina GitHub da cui scaricare: l'installatore mette allora accanto all'app
- * il file app-update.yml, e questo modulo si attiva solo se lo trova.
- * Resta sempre spento durante lo sviluppo e nella versione del Microsoft Store, dove agli
+ * La pagina GitHub da cui scaricare è in package.json, alla voce build.publish: l'installatore
+ * la scrive nel file app-update.yml accanto all'app, e questo modulo si attiva solo se lo trova.
+ * È sempre spento durante lo sviluppo e nella versione del Microsoft Store, dove agli
  * aggiornamenti pensa lo Store.
  *
  * Nessun dato dell'utente viene inviato: si legge solo il numero dell'ultima versione.
@@ -42,7 +41,7 @@ function plainNotes(notes) {
 function start({ win, log }) {
   if (!enabled()) return;
   setTimeout(() => {
-    check({ win, log }).catch((e) => log('warn', `Controllo non riuscito, l'app funziona lo stesso: ${e.message.split('\n')[0]}`));
+    check({ win, log }).catch((e) => log('info', `Controllo non riuscito, l'app funziona lo stesso: ${e.message.split('\n')[0]}`));
   }, DELAY);
 }
 
@@ -50,6 +49,8 @@ async function check({ win, log }) {
   const { autoUpdater } = require('electron-updater');
   autoUpdater.autoDownload = false;
   autoUpdater.logger = null;
+  // La libreria aggiungerebbe alla richiesta un codice casuale, unico per ogni installazione: se ne manda uno uguale per tutti.
+  autoUpdater.requestHeaders = { 'x-user-staging-id': '0' };
   autoUpdater.on('error', () => { /* gli errori arrivano già da checkForUpdates e downloadUpdate */ });
 
   const res = await autoUpdater.checkForUpdates();

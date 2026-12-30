@@ -11,6 +11,7 @@ echo Creazione installatore del %date% %time% > "%LOG%"
 
 if not exist "package.json" goto nopackage
 if exist "data\catalogo-imagelab.json" ren "data\catalogo-imagelab.json" "catalogo-al.json"
+if not exist "data\stelle-14.pack" goto nostelle
 where npm >nul 2>nul
 if errorlevel 1 goto nonode
 
@@ -28,12 +29,20 @@ if not exist "installatore\arcana-lucis-installa-*.exe" goto nobuild
 echo.
 echo FATTO. Il file da installare e' questo:
 dir /b "installatore\arcana-lucis-installa-*.exe"
+echo.
+echo Per pubblicare la versione su GitHub servono tre file di quella cartella:
+echo quello che finisce con .exe, quello che finisce con .exe.blockmap e latest.yml.
 start "" "%~dp0installatore"
 goto fine
 
 :nopackage
 echo ERRORE: questo file va messo nella cartella principale del progetto,
 echo quella che contiene package.json.
+goto fine
+
+:nostelle
+echo ERRORE: manca il catalogo delle stelle deboli, data\stelle-14.pack.
+echo Copialo nella cartella data e riprova.
 goto fine
 
 :nonode
