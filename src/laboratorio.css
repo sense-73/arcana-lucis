@@ -1,0 +1,43 @@
+/* a.l. arcana lucis – src/laboratorio.css: Nerd Lab, il laboratorio delle stelle (laboratorio.js). */
+.lab{max-width:1500px;margin:0 auto;padding:16px 20px 40px;font-size:calc(12.5px*var(--tz,1)*var(--lab-k,1));line-height:1.5}
+.lab [hidden]{display:none!important}
+.lab h1{margin:0;font-size:1.5em}.lab h2{margin:0;font-size:1.08em;font-weight:600}
+.lab p{margin:0}.lab-mut{color:var(--muted);font-size:.94em}p.lab-mut{margin-top:8px;max-width:90ch}
+.lab-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.lab-top p.lab-mut{margin-top:2px}
+.lab-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab .btn{font-size:1em;min-height:0;padding:.4em .9em}
+.lab .btn[aria-pressed="true"]{background:#1b3452;border-color:var(--accent)}.lab .btn[data-lab="pdf"][aria-pressed="true"]{background:#14382c;border-color:#3fae7d;color:#c9f5df}
+.lab select{font-size:1em;width:auto}.lab label{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:.94em;color:var(--muted)}
+.lab-guide{margin:14px 0;padding:12px 16px;background:var(--bg-2);border-left:3px solid var(--star);border-radius:0 8px 8px 0}.lab-guide p{max-width:95ch;font-size:1.06em}.lab-guide .lab-row{margin-top:10px}
+.lab-two{display:grid;grid-template-columns:minmax(0,calc(var(--lab-split,52%) - 9px)) 18px minmax(0,1fr);grid-template-rows:auto auto 14px auto}
+/* Le due colonne condividono le righe: titoli, riquadri e note restano allineati anche se un titolo va a capo. */
+.lab-two>section{grid-column:1;grid-row:1/5;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0}.lab-two>section:last-of-type{grid-column:3}.lab-two>section>p{grid-row:4;margin-top:2px}
+.lab-box{display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;background:#0a0e18;border-radius:8px}.lab-box canvas{flex:none}
+.lab-grip{position:relative;z-index:1;touch-action:none;border-radius:6px;outline-offset:-2px}.lab-grip::after{content:"";position:absolute;inset:0;margin:auto;border-radius:3px;background:var(--line-2)}
+.lab-grip:hover::after,.lab-grip:focus-visible::after,.lab-grip:active::after{background:var(--accent)}
+.lab-grip[data-grip="split"]{grid-column:2;grid-row:2;cursor:col-resize}.lab-grip[data-grip="split"]::after{width:4px;height:44px}
+.lab-grip[data-grip="height"]{grid-column:1/-1;grid-row:3;cursor:row-resize}.lab-grip[data-grip="height"]::after{width:64px;height:4px}
+.lab-zoom{display:inline-flex}.lab-zoom .btn{min-width:2.3em;padding:.4em .6em}.lab-zoom .btn:first-child{border-radius:8px 0 0 8px}.lab-zoom .btn:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.lab-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;min-height:2.6em;margin-bottom:8px}
+.lab canvas{display:block;margin:0 auto;border-radius:8px;cursor:crosshair;touch-action:none;background:#0a0e18}
+.lab-bar{position:sticky;bottom:0;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:16px;padding:10px 14px;background:var(--panel);border:1px solid var(--line-2);border-radius:10px}.lab-bar strong{color:var(--star)}.lab-sizes{flex-basis:100%;justify-content:flex-end}
+.lab-table{margin-top:16px;max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.lab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.lab th{position:sticky;top:0;padding:0;background:var(--bg-2);vertical-align:bottom}.lab th button,.lab td button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.lab th button{width:100%;padding:8px 12px;text-align:right;color:var(--text-2);line-height:1.3}.lab th:first-child button{text-align:left}
+.lab td{padding:4px 12px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}.lab td:first-child{text-align:left}.lab td button{padding:0}
+.lab td svg{width:.8em;height:.8em;margin-right:8px;vertical-align:-.05em}.lab tbody tr{cursor:pointer}.lab tbody tr:hover,.lab tr.hot{background:var(--panel)}
+.lab th button:focus-visible,.lab td button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lab-tip{position:fixed;z-index:46;pointer-events:none;max-width:270px;padding:8px 11px;background:#0d1220f2;border:1px solid var(--line-2);border-radius:8px;font-size:.96em;line-height:1.45}.lab-tip b{color:var(--star)}
+.lab-empty{max-width:62ch;margin:0 auto;padding:48px 20px;font-size:calc(13px*var(--tz,1));line-height:1.55}.lab-empty h1{margin:0 0 10px;font-size:1.9em}.lab-empty p{margin:0 0 12px;color:var(--text-2)}.lab-empty .lab-row{margin-top:18px}.lab-empty .btn{font-size:1em;padding:.45em 1em}
+@media (max-width:920px){.lab{padding:12px}.lab-two{display:block}.lab-two>section{display:block}.lab-two>section:last-of-type{margin-top:14px}.lab-grip[data-grip="split"]{display:none}.lab-grip[data-grip="height"]{height:16px}.lab-bar{position:static}}
+/* Guida del Nerd Lab (nerd-guida.js) */
+.ng-page{max-width:1100px;margin:0 auto;padding:26px 20px 60px;font-size:calc(13px*var(--tz,1));line-height:1.55}
+.ng-page h1{margin:0;font-size:2em;outline:none}.ng-page h2{margin:44px 0 4px;font-size:1.45em;font-weight:600}.ng-page h3{margin:0 0 3px;font-size:1.08em}.ng-page p{margin:0}
+.ng-page .btn{font-size:1em;min-height:0;padding:.45em 1em}
+.ng-hero{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:30px;align-items:center}.ng-lucia{--s:.154;position:relative;height:225px}.ng-hero p{margin:8px 0 18px;max-width:62ch;font-size:1.08em;color:var(--text-2)}
+.ng-lead{color:var(--muted)}.ng-end{margin-top:36px}
+.ng-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:26px 22px;margin-top:16px}.ng-cards svg{display:block;width:100%;margin-bottom:10px;background:#0a0e18;border-radius:8px}.ng-cards p{color:var(--text-2)}.ng-cards p+p{margin-top:5px;color:var(--star)}
+.ng-page dl{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);margin:14px 0 0}.ng-page dt,.ng-page dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}.ng-page dt{padding-right:18px;font-weight:600}.ng-page dd{color:var(--text-2)}
+.ng-page ul{margin:12px 0 0;padding-left:1.2em;color:var(--text-2)}.ng-page li{margin:0 0 7px;max-width:85ch}
+@media (max-width:760px){.ng-hero{grid-template-columns:1fr}.ng-page dl{grid-template-columns:1fr}.ng-page dd{border:0;padding-top:0}

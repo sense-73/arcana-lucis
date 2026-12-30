@@ -1,0 +1,32 @@
+# Si pubblica solo quello che è elencato qui sotto con il punto esclamativo.
+# Tutto il resto della cartella (registri, prove, foto, node_modules, installatore) resta sul computer.
+/*
+
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/LICENZE.md
+!/package.json
+!/package-lock.json
+!/avvia-al.bat
+!/avvia-al.vbs
+!/crea-installatore.bat
+!/assets/
+!/data/
+!/docs/
+!/main/
+!/src/
+!/strumenti/
+
+# Il catalogo delle stelle più deboli è troppo grande: sta tra i file della versione (Releases).
+/data/*.pack
+# Catalogo con il vecchio nome
+/data/catalogo-imagelab.json
+
+*.log
+*.bak
+*.tmp
+*.zip
+Thumbs.db
+desktop.ini

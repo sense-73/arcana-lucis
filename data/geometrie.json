@@ -1,0 +1,176 @@
+{
+  "versione": 6,
+  "descrizione": "Dati dalla letteratura per le regioni HII: forma nello spazio (testo), direzione del flusso di gas o di apertura di una cavità (flusso_pa: angolo di posizione dal nord verso est, gradi; solo se misurata, perché disegna le frecce) e stella ionizzante. cavita: true se le frecce indicano da che parte si apre una cavità. Si aggiungono solo regioni con fonte verificata. Stella ionizzante: hd se è nel catalogo interno, altrimenti ra e dec in gradi (J2000).",
+  "regioni": {
+    "Sh2-281": {
+      "nome_comune": "Nebulosa di Orione (M42)",
+      "flusso_pa": 225,
+      "flusso_direzione": "sud-ovest",
+      "verso_osservatore": true,
+      "testo": "M42 è un \"blister\": un sottile strato di gas ionizzato sulla faccia della nube molecolare di Orione rivolta verso di noi. Il gas, scaldato da θ¹ Ori C, defluisce soprattutto verso l'osservatore; sul cielo la bolla centrale attorno al Trapezio si apre verso sud-ovest, nella Nebulosa di Orione estesa.",
+      "fonte": "O'Dell, Abel & Ferland 2020, \"Deciphering the 3-D Orion Nebula I\" (arXiv:2003.01840); O'Dell 2001, ARA&A 39, 99"
+    },
+    "NGC 2024": {
+      "stella_ionizzante": {
+        "nome": "IRS 2b",
+        "tipo": "tardo O – inizio B",
+        "visibile": false,
+        "testo": "La stella che la accende è IRS 2b, una stella di tipo tardo O – inizio B nascosta al centro della nebulosa, dietro la fascia di polvere scura: si vede solo nell'infrarosso. Alnitak (ζ Ori), che in cielo appare accanto, non è la stella che la ionizza.",
+        "fonte": "Bik et al. 2003, A&A 404, 249 (\"Identification of the ionizing source of NGC 2024\")"
+      }
+    },
+    "IC 434": {
+      "stella_ionizzante": {
+        "nome": "σ Ori",
+        "hd": "HD 37468",
+        "tipo": "O9.5 V",
+        "visibile": true,
+        "testo": "La stella che la accende è σ Ori, un sistema di tipo O9.5 V a circa mezzo grado a ovest: la sua radiazione ultravioletta ionizza IC 434 e illumina di taglio il bordo della Testa di Cavallo (B33), la nube scura che si staglia sul gas.",
+        "fonte": "Pound, Reipurth & Bally 2003, AJ 125, 2108; Abergel et al. 2003, A&A 410, 577"
+      }
+    },
+    "Sh2-131": {
+      "stella_ionizzante": {
+        "nome": "HD 206267",
+        "hd": "HD 206267",
+        "tipo": "O6.5f",
+        "visibile": true,
+        "testo": "La stella che la accende è HD 206267, un sistema multiplo di tipo O6.5 al centro della regione, nell'ammasso Trumpler 37. La sua radiazione ionizza tutta IC 1396, tranne le nubi più dense come la Proboscide di Elefante (IC 1396A), che resistono e mostrano un bordo brillante.",
+        "fonte": "Getman et al. 2012, MNRAS 426, 2917 (arXiv:1208.1471)"
+      }
+    },
+    "Sh2-190": {
+      "nome_comune": "Nebulosa Cuore",
+      "flusso_pa": 22,
+      "flusso_direzione": "nord-nord-est",
+      "cavita": true,
+      "verso_osservatore": false,
+      "testo": "Da un lato dell'ammasso IC 1805 il gas freddo è stato spazzato via: lì si trova una cavità a forma di cono, perpendicolare al piano della Via Lattea, che si allarga allontanandosi dal piano. Studi successivi la descrivono come una grande bolla che si sta rompendo in più punti, non come un camino già aperto.",
+      "fonte": "Normandeau 2000 (arXiv:astro-ph/0007425); West et al. 2007, ApJ 656, 914"
+    },
+    "Sh2-275": {
+      "nome_comune": "Nebulosa Rosetta",
+      "testo": "La Rosetta probabilmente non è una sfera di gas: il modello al computer che la riproduce meglio parte da una nube sottile come un foglio, nella quale il vento delle stelle dell'ammasso ha scavato la cavità centrale.",
+      "fonte": "Wareing et al. 2018, MNRAS 475, 3598"
+    },
+    "Sh2-25": {
+      "nome_comune": "Nebulosa Laguna",
+      "testo": "L'ammasso NGC 6530 sta quasi appoggiato alla nube densa che ha dietro, e spinge un guscio di gas verso di noi. Dal lato opposto, contro la nube, il gas non mostra la stessa espansione.",
+      "fonte": "Damiani et al. 2017, A&A 604, A135"
+    },
+    "Sh2-49": {
+      "nome_comune": "Nebulosa Aquila",
+      "testo": "I Pilastri della Creazione non sono tutti alla stessa profondità: quello centrale e quello di destra, nella foto classica del telescopio Hubble, stanno davanti alle stelle dell'ammasso NGC 6611. Quello di sinistra è fatto di due pezzi separati, uno davanti e uno dietro.",
+      "fonte": "McLeod et al. 2015, MNRAS 450, 1057"
+    },
+    "Sh2-117": {
+      "nome_comune": "Nebulosa Nord America",
+      "testo": "Nord America e Pellicano sono parti della stessa bolla di gas, gonfiata da una stella di tipo O. Alcune nubi scure stanno sul lato vicino a noi, altre sul lato lontano, e queste ultime si allontanano.",
+      "fonte": "Kong et al. 2021, AJ 161, 229",
+      "stella_ionizzante": {
+        "nome": "Stella di Bajamar",
+        "ra": 313.96354,
+        "dec": 43.8735,
+        "tipo": "O3.5–O5",
+        "visibile": true,
+        "testo": "La stella che la accende è la Stella di Bajamar, in realtà una coppia di stelle molto calde di tipo O. Sta dietro la nube scura tra la Nord America e la Pellicano: la polvere lascia passare pochissima della sua luce, quindi in cielo è solo una stellina debole. HD 199579, molto più brillante a vederla, secondo gli studi non basta ad accendere una nebulosa così grande.",
+        "fonte": "Comerón e Pasquali 2005, A&A 430, 541; Maíz Apellániz et al. 2016 (arXiv:1602.01336)"
+      }
+    },
+    "Sh2-45": {
+      "nome_comune": "Nebulosa Cigno",
+      "testo": "Il gas brilla sul fianco di una grande nube fredda, che vediamo quasi di taglio. Questa disposizione si chiama \"blister\", vescica: le stelle calde stanno vicino al bordo della nube e ne consumano la superficie.",
+      "fonte": "Pellegrini et al. 2007, ApJ 658, 1119",
+      "stella_ionizzante": {
+        "nome": "CEN 1",
+        "tipo": "O4",
+        "visibile": false,
+        "testo": "La accendono soprattutto le stelle di tipo O al centro dell'ammasso NGC 6618: la principale è CEN 1, un sistema di più stelle di tipo O4. La polvere le nasconde quasi del tutto e in questa foto non sono segnate. HD 168585, più brillante a vederla, nei cataloghi vecchi è di tipo O, ma uno studio del 2009 la riporta come stella di tipo B, meno calda.",
+        "fonte": "Hoffmeister et al. 2008, ApJ 686, 310; Povich et al. 2009, ApJ 696, 1278 (arXiv:0902.3280)"
+      }
+    },
+    "Sh2-184": {
+      "testo": "Le nubi scure a sud-ovest e a est dell'ammasso IC 1590 si trovano alla stessa distanza della nebulosa e, probabilmente, almeno in parte davanti a essa. Il gas acceso dalle stelle le comprime.",
+      "fonte": "Hillenbrand et al. 2021 (arXiv:2101.04203); Lee e Jung 2003"
+    },
+    "Sh2-234": {
+      "testo": "L'ammasso Stock 8 si trova dentro una conca di gas, che si vede meglio nell'infrarosso. Tutta la regione sta sul bordo meridionale di una cavità molto più grande.",
+      "fonte": "Rebull et al. 2023 (arXiv:2306.03728); Jose et al. 2017 (arXiv:1612.00697)",
+      "stella_ionizzante": {
+        "nome": "HD 35633",
+        "hd": "HD 35633",
+        "tipo": "O8 II(f)",
+        "visibile": true,
+        "testo": "La stella che la accende di più è probabilmente HD 35633, una gigante brillante di tipo O8 a nord-ovest dell'ammasso Stock 8. I cataloghi più vecchi la classificavano come una stella di tipo B, meno calda.",
+        "fonte": "Marco e Negueruela 2016, MNRAS 459, 880"
+      }
+    },
+    "IC 5070": {
+      "nome_comune": "Nebulosa Pellicano",
+      "testo": "Nord America e Pellicano sono parti della stessa bolla di gas, gonfiata da una stella di tipo O. Alcune nubi scure stanno sul lato vicino a noi, altre sul lato lontano, e queste ultime si allontanano.",
+      "fonte": "Kong et al. 2021, AJ 161, 229",
+      "stella_ionizzante": {
+        "nome": "Stella di Bajamar",
+        "ra": 313.96354,
+        "dec": 43.8735,
+        "tipo": "O3.5–O5",
+        "visibile": true,
+        "testo": "La stella che la accende è la Stella di Bajamar, in realtà una coppia di stelle molto calde di tipo O. Sta dietro la nube scura tra la Nord America e la Pellicano: la polvere lascia passare pochissima della sua luce, quindi in cielo è solo una stellina debole. HD 199579, molto più brillante a vederla, secondo gli studi non basta ad accendere una nebulosa così grande.",
+        "fonte": "Comerón e Pasquali 2005, A&A 430, 541; Maíz Apellániz et al. 2016 (arXiv:1602.01336)"
+      }
+    },
+    "Sh2-185": {
+      "testo": "Le due piccole nubi IC 59 e IC 63 non sono alla stessa profondità: rispetto a γ Cassiopeiae, IC 63 sta un po' più lontano da noi e IC 59 un po' più vicino. IC 63 è a circa 7,5 anni luce dalla stella, IC 59 a circa 13,5: per questo IC 63 riceve più luce ultravioletta.",
+      "fonte": "Eiermann et al. 2024, MNRAS 529, 1680",
+      "stella_ionizzante": {
+        "nome": "γ Cassiopeiae",
+        "hd": "HD 5394",
+        "tipo": "B0.5 IV",
+        "visibile": true,
+        "testo": "La stella che la illumina è γ Cassiopeiae, una stella di tipo B0.5 che si vede a occhio nudo. La sua luce ultravioletta accende il gas attorno e scolpisce le due piccole nubi IC 59 e IC 63.",
+        "fonte": "Eiermann et al. 2024, MNRAS 529, 1680; Caputo et al. 2023, ApJ 950, 140"
+      }
+    },
+    "IC 63": {
+      "testo": "Questa nube sta un po' più lontano da noi della stella che la illumina, γ Cassiopeiae, a circa 7,5 anni luce da lei.",
+      "fonte": "Eiermann et al. 2024, MNRAS 529, 1680",
+      "stella_ionizzante": {
+        "nome": "γ Cassiopeiae",
+        "hd": "HD 5394",
+        "tipo": "B0.5 IV",
+        "visibile": true,
+        "testo": "La stella che la illumina è γ Cassiopeiae, una stella di tipo B0.5 che si vede a occhio nudo. La sua luce ultravioletta consuma e scolpisce questa piccola nube.",
+        "fonte": "Eiermann et al. 2024, MNRAS 529, 1680; Caputo et al. 2023, ApJ 950, 140"
+      }
+    },
+    "NGC 1982": {
+      "stella_ionizzante": {
+        "nome": "HD 37061",
+        "hd": "HD 37061",
+        "tipo": "B0.5 V",
+        "visibile": true,
+        "testo": "La stella che la accende è HD 37061 (NU Orionis), di tipo B0.5, al centro della nebulosa. Le stelle del Trapezio, molto più calde, accendono invece M42, qui accanto.",
+        "fonte": "Simón-Díaz et al. 2011, A&A 530, A57"
+      }
+    },
+    "Sh2-220": {
+      "stella_ionizzante": {
+        "nome": "ξ Persei",
+        "hd": "HD 24912",
+        "tipo": "O7.5 III",
+        "visibile": true,
+        "testo": "La stella che la accende è ξ Persei (Menkib), una gigante di tipo O7.5 che si vede a occhio nudo. Sta fuori dalla parte luminosa della nebulosa, a sud.",
+        "fonte": "Hoogerwerf et al. 2001, A&A 365, 49; Harvey et al. 2013 (arXiv:1212.6966)"
+      }
+    },
+    "RCW 49": {
+      "stella_ionizzante": {
+        "nome": "Westerlund 2",
+        "tipo": "O3",
+        "visibile": false,
+        "testo": "La accendono le stelle dell'ammasso Westerlund 2: molte di tipo O, le più calde di tipo O3, e la coppia di stelle Wolf-Rayet WR 20a. La polvere le attenua molto, e in questa foto non sono segnate.",
+        "fonte": "Rauw et al. 2007, A&A 463, 981"
+      }
+    }
+  }
+}

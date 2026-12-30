@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <!--
+    a.l. arcana lucis – src/index.html
+    Struttura dell'interfaccia. Sette viste, una sola visibile alla volta:
+    inizio, preparazione dell'analisi, analisi (foto + livelli + report),
+    album, approfondimenti, Nerd Lab (laboratorio delle stelle), impostazioni. La logica è in app.js.
+    Nessuna risorsa esterna: l'app funziona anche offline (i cataloghi passano
+    dal processo principale, non da questa pagina).
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>a.l. arcana lucis</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="colors.css">
+  <link rel="stylesheet" href="laboratorio.css">
+  <link rel="stylesheet" href="guida-lucia.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" data-logo alt="">
+      <span class="brand-name">arcana lucis</span>
+      <span class="file-name" id="file-name"></span>
+    </div>
+    <nav class="topnav" aria-label="Navigazione principale">
+      <button type="button" class="nav-btn" data-view="start">Inizio</button>
+      <button type="button" class="nav-btn" id="nav-photo" data-view="photo" hidden>Analisi</button>
+      <button type="button" class="nav-btn" data-view="album">Album</button>
+      <button type="button" class="nav-btn" data-view="guide">Approfondimenti</button>
+      <button type="button" class="nav-btn" data-view="lab">Nerd Lab</button>
+      <div class="nav-more" id="nav-more">
+        <button type="button" class="nav-btn" id="btn-more" aria-expanded="false" aria-controls="more-panel">Menu<span class="log-badge" id="more-badge" hidden></span><svg class="nav-arrow" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="more-panel" id="more-panel" hidden>
+          <button type="button" class="more-item" id="more-settings" data-view="settings">Impostazioni</button>
+          <button type="button" class="more-item" id="btn-log" aria-controls="log-panel" aria-expanded="false">Registro<span class="log-badge" id="log-badge" hidden></span><kbd>Ctrl+L</kbd></button>
+          <button type="button" class="more-item" id="btn-manual">Manuale</button>
+          <p class="more-version" id="app-version"></p>
+        </div>
+      </div>
+    </nav>
+    <div class="chips" id="status-chips" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <!-- Inizio -->
+    <section class="view" id="view-start" aria-labelledby="start-title">
+      <div class="start">
+        <img class="start-logo" data-logo alt="Logo di a.l. arcana lucis">
+        <h1 id="start-title">Scopri cosa c'è davvero nelle tue foto</h1>
+        <p class="lead">Apri una foto astronomica: a.l. arcana lucis riconosce gli oggetti, individua le stelle che li fanno brillare e ti spiega i fenomeni fisici che di solito passano inosservati.</p>
+        <div class="start-actions">
+          <button type="button" class="btn primary" id="btn-open">Apri una foto</button>
+          <button type="button" class="btn" data-view="album">Apri l'album</button>
+          <button type="button" class="btn" id="btn-tour">Tutorial</button>
+        </div>
+        <p class="hint">Formati: JPG, PNG, TIFF, FITS. I FITS non elaborati vengono schiariti in automatico.</p>
+        <div class="astap-box" id="astap-box" hidden>
+          <h2>ASTAP non trovato</h2>
+          <p>a.l. arcana lucis riconosce da solo la zona di cielo della maggior parte delle foto, se indichi l'oggetto o le coordinate. Quando non ci riesce usa ASTAP, un programma gratuito: conviene installarlo.</p>
+          <ol>
+            <li>Scarica ASTAP dal sito ufficiale <span class="mono">hnsky.org/astap.htm</span>.</li>
+            <li>Scarica anche un database stellare (per i campi tipici il D50).</li>
+            <li>Installa il database nella cartella di ASTAP.</li>
+            <li>Indica qui dove si trova l'eseguibile.</li>
+          </ol>
+          <button type="button" class="btn" data-view="settings">Configura ASTAP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preparazione -->
+    <section class="view" id="view-prepare" aria-labelledby="prepare-title" hidden>
+      <div class="prepare">
+        <div class="prepare-preview">
+          <img id="prepare-image" alt="Anteprima della foto">
+          <div class="progress-pop" id="progress-pop" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span><b id="progress-pop-text"></b><span id="progress-pop-detail" class="progress-pop-detail"></span></span>
+            <button type="button" class="btn-stop" id="btn-stop">Interrompi</button>
+          </div>
+        </div>
+        <form class="prepare-form" id="prepare-form">
+          <h1 id="prepare-title">Prima di analizzare</h1>
+          <label for="object-name">Oggetto principale</label>
+          <input type="text" id="object-name" placeholder="es. M42, NGC 2244, Sh2-292" autocomplete="off">
+          <p class="field-hint name-help" id="name-help" role="status" hidden></p>
+          <p class="field-hint">Serve se la foto non contiene le coordinate. Dice all'app da quale zona di cielo cominciare a cercare.</p>
+
+          <fieldset class="coords">
+            <legend>Coordinate del centro della foto (facoltative)</legend>
+            <div class="coords-row">
+              <div class="coord">
+                <label for="coord-ra">RA</label>
+                <input type="text" id="coord-ra" placeholder="05 34 31.9" autocomplete="off" aria-describedby="coords-hint coords-error">
+              </div>
+              <div class="coord">
+                <label for="coord-dec">Dec</label>
+                <input type="text" id="coord-dec" placeholder="+22 00 52" autocomplete="off" aria-describedby="coords-hint coords-error">
+              </div>
+            </div>
+            <p class="field-hint" id="coords-hint">RA in ore, minuti, secondi (05 34 31.9) oppure in gradi decimali (83.633). Dec in gradi, primi, secondi (+22 00 52) oppure in gradi decimali (22.014). Se compilate, hanno la precedenza sul nome e sui dati della foto.</p>
+            <p class="field-error" id="coords-error" aria-live="polite"></p>
+          </fieldset>
+
+          <label for="fov-deg">Altezza del campo inquadrato, in gradi (facoltativa)</label>
+          <input type="text" id="fov-deg" placeholder="es. 0.3" autocomplete="off" inputmode="decimal" aria-describedby="fov-hint fov-error">
+          <p class="field-hint" id="fov-hint">Il lato corto della foto, in gradi. Aiuta l'app a riconoscere le stelle. Se non lo sai lascia vuoto: a.l. arcana lucis prova da solo i valori tipici. Attenzione: se la foto è stata ritagliata o ridotta, la focale del telescopio non basta a calcolarlo.</p>
+          <p class="field-error" id="fov-error" aria-live="polite"></p>
+
+          <fieldset class="coords">
+            <legend>Come è stata ripresa la foto</legend>
+            <div id="colors-prepare"></div>
+          </fieldset>
+
+          <button type="submit" class="btn primary" id="btn-analyze">Analizza</button>
+          <ol class="progress" id="progress" aria-live="polite"></ol>
+          <button type="button" class="btn" id="btn-astrometry-cancel" hidden>Annulla la ricerca su astrometry.net</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Analisi -->
+    <section class="view" id="view-analysis" aria-label="Analisi della foto" hidden>
+      <div class="analysis">
+        <div class="stage-col">
+          <div class="stage-fit">
+            <div class="stage" id="stage" aria-label="Foto analizzata: rotella per ingrandire, trascina per spostarti, doppio clic per l'intera foto">
+              <div class="zoomer" id="stage-zoomer">
+                <img id="stage-image" alt="Foto analizzata" draggable="false">
+                <svg id="stage-overlay" class="overlay" aria-hidden="true"></svg>
+              </div>
+            </div>
+          </div>
+          <div class="esplora" id="esplora" hidden></div>
+          <p class="caption" id="stage-caption"></p>
+          <p class="caption hint-zoom">Rotella del mouse per ingrandire, trascina per spostarti, doppio clic per tornare all'intera foto.</p>
+        </div>
+        <aside class="side">
+          <details class="side-block filters" id="filters-box" open>
+            <summary class="side-title">Cosa vuoi vedere?</summary>
+            <div class="region-picker" id="region-picker" role="group" aria-labelledby="region-picker-title" hidden>
+              <div class="region-picker-head">
+                <span id="region-picker-title">Oggetti nella foto</span>
+                <span class="region-picker-actions">
+                  <button type="button" class="btn-mini" id="region-all">Tutti</button>
+                  <button type="button" class="btn-mini" id="region-none">Nessuno</button>
+                </span>
+              </div>
+              <div class="region-list" id="region-list"></div>
+            </div>
+            <div class="layer-grid" id="layer-buttons"></div>
+          </details>
+          <div class="side-block" id="color-box"></div>
+          <div id="text-size"></div>
+          <div class="side-block report" id="report" aria-live="polite"></div>
+          <div class="side-block actions">
+            <button type="button" class="btn primary" id="btn-save">Salva nell'album</button>
+            <span class="actions-label">Esporta:</span>
+            <button type="button" class="btn" id="btn-export-image" aria-label="Esporta immagine">Immagine</button>
+            <button type="button" class="btn" id="btn-export-pdf" aria-label="Esporta report PDF">PDF</button>
+            <button type="button" class="btn" id="btn-export-html" aria-label="Esporta report interattivo">Interattivo</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Nerd Lab: lab-root lo costruisce laboratorio.js, lab-guide lo costruisce nerd-guida.js, lab-empty si vede quando non c'è una foto analizzata -->
+    <section class="view" id="view-lab" aria-label="Nerd Lab, laboratorio delle stelle" hidden>
+      <div id="lab-root" hidden></div>
+      <div id="lab-guide" hidden></div>
+      <div class="lab-empty" id="lab-empty">
+        <h1>Nerd Lab</h1>
+        <p>Il laboratorio delle stelle: grafici e tabelle collegati alla tua foto. Circondi un gruppo di stelle in un grafico e si accendono nella foto, e viceversa.</p>
+        <p id="lab-why"></p>
+        <div class="lab-row"><button type="button" class="btn primary" id="btn-lab-open">Apri una foto</button><button type="button" class="btn" data-view="album">Apri l'album</button><button type="button" class="btn" id="btn-lab-guide">Tutorial</button></div>
+      </div>
+    </section>
+
+    <!-- Approfondimenti -->
+    <section class="view" id="view-guide" aria-labelledby="guide-title" hidden>
+      <div id="guide-root"></div>
+    </section>
+
+    <!-- Album -->
+    <section class="view" id="view-album" aria-labelledby="album-title" hidden>
+      <div class="album">
+        <div class="album-head">
+          <h1 id="album-title">Album</h1>
+          <div class="album-set" id="album-view" role="group" aria-label="Vista dell'album" hidden>
+            <button type="button" class="album-chip" data-view3d="mondi" aria-pressed="true">Mondi</button>
+            <button type="button" class="album-chip" data-view3d="mini" aria-pressed="false">Miniature</button></div>
+          <div class="album-tools">
+            <label class="visually-hidden" for="album-search">Cerca nell'album</label>
+            <input type="search" id="album-search" placeholder="Cerca per nome">
+            <button type="button" class="btn" id="btn-trash">Cestino</button>
+            <button type="button" class="btn" id="btn-album-choose">Cambia cartella</button>
+          </div>
+        </div>
+        <p class="hint" id="album-path"></p>
+        <div class="album-empty" id="album-empty" hidden>
+          <p id="album-empty-text"></p>
+          <button type="button" class="btn primary" id="btn-album-first">Scegli la cartella dell'album</button>
+        </div>
+        <div class="album-3d" id="album-3d" hidden></div>
+        <div class="album-bar" id="album-bar" hidden>
+          <div class="album-set" role="group" aria-labelledby="album-by-label"><span id="album-by-label">Raggruppa per</span>
+            <button type="button" class="album-chip" data-by="tipo" aria-pressed="true">Tipologia</button>
+            <button type="button" class="album-chip" data-by="data" aria-pressed="false">Data di analisi</button></div>
+          <div class="album-set" id="album-filter" role="group" aria-label="Mostra una categoria"></div>
+          <div class="album-set album-size"><label class="visually-hidden" for="album-size">Dimensione delle foto</label>
+            <button type="button" class="album-chip" data-mini="-1" aria-label="Foto più piccole">−</button>
+            <input type="range" id="album-size" title="Dimensione delle foto (anche Ctrl + rotella)" min="90" max="370" step="2" value="178">
+            <button type="button" class="album-chip" data-mini="1" aria-label="Foto più grandi">+</button></div>
+        </div>
+        <div id="album-groups" aria-live="polite"></div>
+        <div class="trash" id="trash" hidden>
+          <h2>Cestino</h2>
+          <ul class="trash-list" id="trash-list"></ul>
+          <button type="button" class="btn danger" id="btn-empty-trash">Svuota il cestino</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impostazioni -->
+    <section class="view" id="view-settings" aria-labelledby="settings-title" hidden>
+      <div class="settings">
+        <h1 id="settings-title">Impostazioni</h1>
+        <div class="setting">
+          <h2>ASTAP</h2>
+          <p class="mono" id="astap-path">Non configurato</p>
+          <div class="row">
+            <button type="button" class="btn" id="btn-astap-find">Cerca automaticamente</button>
+            <button type="button" class="btn" id="btn-astap-browse">Sfoglia…</button>
+            <button type="button" class="btn" id="btn-astap-verify">Verifica</button>
+          </div>
+          <p class="field-hint" id="astap-result" aria-live="polite"></p>
+        </div>
+        <div class="setting">
+          <h2>astrometry.net (riserva facoltativa)</h2>
+          <p>Con le foto elaborate o ridotte (per esempio quelle preparate per i social) ASTAP a volte non trova la soluzione. In quel caso a.l. arcana lucis può chiederla al servizio gratuito <span class="mono">nova.astrometry.net</span>: più lento (di solito da uno a qualche minuto), ma più tollerante.</p>
+          <p class="field-hint">Come ottenere la chiave: registrati gratuitamente su nova.astrometry.net, apri la pagina del tuo profilo e copia la chiave API. La chiave resta su questo computer.</p>
+          <p class="field-hint"><strong>Riservatezza:</strong> quando ASTAP non basta, la foto viene inviata ai server di astrometry.net. a.l. arcana lucis la carica come non pubblica e senza permesso d'uso commerciale o di modifica.</p>
+          <label for="astrometry-key">Chiave API</label>
+          <div class="row">
+            <input type="password" id="astrometry-key" autocomplete="off" spellcheck="false" placeholder="Incolla qui la chiave">
+            <button type="button" class="btn" id="btn-astrometry-save">Salva</button>
+            <button type="button" class="btn" id="btn-astrometry-remove" hidden>Rimuovi</button>
+          </div>
+          <p class="field-hint" id="astrometry-key-status" aria-live="polite">Nessuna chiave salvata.</p>
+          <label class="check"><input type="checkbox" id="astrometry-enabled" disabled> Usa astrometry.net quando ASTAP non trova la soluzione</label>
+        </div>
+        <div class="setting">
+          <h2>Album</h2>
+          <p class="mono" id="settings-album-path">Nessuna cartella</p>
+          <button type="button" class="btn" id="btn-settings-album">Scegli la cartella</button>
+        </div>
+        <div class="setting">
+          <h2>Registro</h2>
+          <p>Il pannello "Registro" (nel Menu in alto, oppure Ctrl+L) mostra le azioni di a.l. arcana lucis durante l'elaborazione: plate solving, cataloghi consultati, regioni trovate, avvisi ed errori.</p>
+          <label class="check"><input type="checkbox" id="log-save-with-analysis"> Salva il registro dell'elaborazione insieme all'analisi nell'album</label>
+          <p class="hint">Riaprendo l'analisi dall'album, il registro salvato ricompare nel pannello.</p>
+        </div>
+        <div class="setting">
+          <h2>Fonti dei dati</h2>
+          <p><strong>Catalogo interno</strong> (incluso nell'app, funziona senza rete):</p>
+          <ul class="sources">
+            <li>Regioni HII: Sharpless S. 1959, ApJS 4, 257; Rodgers A.W., Campbell C.T., Whiteoak J.B. 1960, MNRAS 121, 103 (RCW); Anderson L.D. et al. 2014, ApJS 212, 1, WISE Catalog of Galactic HII Regions, versione 3.0 (solo regioni confermate).</li>
+            <li>Nebulose, galassie e ammassi NGC e IC (nomi, posizioni, dimensioni): OpenNGC di Mattia Verga, <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">github.com/mattiaverga/OpenNGC</a>, licenza CC-BY-SA 4.0. I file data/nebulose-ngc.json e data/oggetti-ngc.json sono estratti di OpenNGC con la stessa licenza.</li>
+            <li>Nebulose a riflessione e oscure (data/nebulose-polvere.json): catalogo DSO di <a href="https://github.com/Stellarium/stellarium" target="_blank" rel="noopener">Stellarium</a> (Barnard 1927, van den Bergh 1966, Lynds 1962; GPL 2 o successiva); opacità delle nubi da Lynds 1962 e stelle illuminanti da Magakian 2003 (A&amp;A 399, 141), con i tipi spettrali di Skiff 2009–2016 (VizieR B/mk), nelle versioni dell'archivio <a href="https://heasarc.gsfc.nasa.gov" target="_blank" rel="noopener">HEASARC</a> della NASA.</li>
+            <li>Stelle per il laboratorio e per il diagramma "Tipi di stelle" (data/stelle-gaia.bin.gz, stelle-12.bin.gz e, se presente, stelle-14.pack): Gaia DR3 (Credit: ESA, Gaia DPAC; Gaia Collaboration 2023) e, per le più brillanti, Hipparcos (Credit: ESA), nel catalogo preparato dal progetto Stellarium (stellarium.org). I dati ESA hanno la licenza CC BY-NC 3.0 IGO: solo uso non commerciale. Temperature dal colore e sequenza principale del laboratorio: Pecaut &amp; Mamajek 2013, ApJS 208, 9.</li>
+            <li>Tutorial di Inizio e del Nerd Lab: la foto di M13 è di Enrico Salis; temperatura di Barnard 29 da Dixon et al. 2019 (arXiv:1903.00350). Lucia: immagine di partenza creata con Gemini, poi modificata e animata.</li>
+            <li>Nebulose planetarie (data/nebulose-planetarie.json): database HASH (Parker et al. 2016) e distanze Gaia EDR3 da Chornay &amp; Walton 2021 (A&amp;A 656, A110); classi morfologiche e tipi spettrali da González-Santamaría et al. 2021 (A&amp;A 656, A51) e Stanghellini &amp; Haywood 2010 (ApJ 714, 1096), tramite <a href="https://vizier.cfa.harvard.edu" target="_blank" rel="noopener">VizieR</a>; velocità di espansione dal catalogo Strasbourg-ESO (Acker et al. 1992), archivio HEASARC della NASA.</li>
+            <li>Resti di supernova (data/resti-supernova.json): Green D.A. 2019, J. Astrophys. Astron. 40, 36 (VizieR VII/284); distanza di M1 dalla parallasse VLBI della pulsar (Lin et al. 2023, ApJ); bordo di [OIII] di M1: Sankrit &amp; Hester 1997, ApJ 491, 796.</li>
+            <li>Distanze misurate delle galassie entro circa 50 Mpc (data/galassie-distanze.json): 50 Mpc Galaxy Catalog (Ohlson et al. 2024, AJ 167, 31), che raccoglie il catalogo del Volume Locale di Karachentsev et al., Mei et al. 2007 (ApJ 655, 144), Cantiello et al. 2018 (ApJ 856, 126), NED-D e l'Extended Virgo Cluster Catalog (Kim et al. 2014, ApJS 215, 22).</li>
+            <li>Galassie vicine (data/galassie-vicine.json): Karachentsev I.D., Makarov D.I., Kaisina E.I. 2013, AJ 145, 101 (Updated Nearby Galaxy Catalog), archivio HEASARC della NASA. Galassie peculiari: Arp H. 1966, Atlas of Peculiar Galaxies, con le posizioni di Webb 1996 (VizieR VII/192).</li>
+            <li>Galassie senza sigla NGC o IC (data/galassie-extra.json): PGC 2003 (Paturel et al. 2003, A&amp;A 412, 45) e UZC (Falco et al. 1999, PASP 111, 438), archivio HEASARC della NASA.</li>
+            <li>Ammassi (data/ammassi.json), archivio HEASARC della NASA: aperti da MWSC (Kharchenko et al. 2013, A&amp;A 558, A53) con le stelle di Tycho-2 (Høg et al. 2000, A&amp;A 355, L27); distanze degli aperti da Hunt &amp; Reffert 2024, A&amp;A 686, A42, età e arrossamento da Dias et al. 2021, MNRAS 504, 356, e dove mancano da Cantat-Gaudin et al. 2020, A&amp;A 640, A1 (dati Gaia, tabelle raccolte dallo Unified Cluster Catalogue, Perren et al. 2023); globulari da Harris 1996, AJ 112, 1487 (edizione 2010); ammassi di galassie da MCXC (Piffaretti et al. 2011, A&amp;A 534, A109). Distanze di Vergine e Fornace: Mei et al. 2007, Blakeslee et al. 2009; Pleiadi: Melis et al. 2014.</li>
+            <li>Oggetti Herbig-Haro (data/oggetti-hh.json): Reipurth B. 1999, General Catalogue of Herbig-Haro Objects, 2ª ed. (VizieR V/104); distanze moderne di NGC 1333 (Ortiz-León et al. 2018, ApJ 865, 73), M42, L1641 e NGC 2068 (Kounkel et al. 2017, ApJ 834, 142), Ofiuco (Ortiz-León et al. 2017, ApJ 834, 141).</li>
+            <li>Stelle ionizzanti e geometria dalla letteratura (file data/geometrie.json): fonti indicate nel report di ogni regione. Distanze pubblicate delle nebulose (data/distanze-nebulose.json): singoli studi, elencati nel file e citati nel report.</li>
+            <li>Stelle calde O–B2: Reed C. 2003, AJ 125, 2531; 2005, AJ 130, 1652.</li>
+            <li>Dati ottenuti tramite VizieR (CDS, Strasburgo; doi:10.26093/cds/vizier) e dal sito del catalogo WISE (West Virginia University).</li>
+          </ul>
+          <p><strong>Servizi online</strong>, solo se li chiedi con il pulsante in fondo al report, oppure se scrivi un nome che non è nel catalogo interno: SIMBAD (CDS di Strasburgo e copie di Harvard CfA e IDIA) per nomi, tipi spettrali aggiornati e distanze pubblicate; Gaia DR3 con le distanze di Bailer-Jones et al. 2021 (archivio ESA e GAVO). Riconoscimento del campo: posizioni delle stelle dal catalogo Tycho-2 (Høg et al. 2000), nella versione di KStars. Plate solving di riserva: ASTAP di Han Kleijn e, se attivato, astrometry.net (Lang et al. 2010).</p>
+        </div>
+        <div class="setting">
+          <h2>Licenza</h2>
+          <p>a.l. arcana lucis, © 2026 Enrico Salis, è software libero: puoi usarlo, copiarlo, modificarlo e ridistribuirlo secondo la <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License</a>, versione 3 o successiva. È distribuito senza alcuna garanzia.</p>
+          <p>I dati astronomici mantengono le licenze delle loro fonti; nome, logo, foto di M13 e Lucia non sono coperti dalla GPL. L'elenco completo è nel file LICENZE, insieme al programma. I report che esporti sono tuoi.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="log-panel" id="log-panel" aria-labelledby="log-title" hidden>
+    <div class="log-resize" id="log-resize" role="separator" aria-orientation="horizontal" aria-label="Altezza del registro: trascina o usa le frecce" tabindex="0"></div>
+    <div class="log-head">
+      <h2 id="log-title">Registro di a.l. arcana lucis</h2>
+      <div class="log-tools">
+        <label class="visually-hidden" for="log-filter">Righe da mostrare</label>
+        <select id="log-filter">
+          <option value="all">Tutto</option>
+          <option value="warn">Avvisi ed errori</option>
+          <option value="error">Solo errori</option>
+        </select>
+        <button type="button" class="btn-mini" id="log-copy">Copia</button>
+        <button type="button" class="btn-mini" id="log-save">Salva .txt</button>
+        <button type="button" class="btn-mini" id="log-clear">Svuota</button>
+        <button type="button" class="log-close" id="log-close" aria-label="Chiudi il registro">✕</button>
+      </div>
+    </div>
+    <div class="log-list" id="log-list" role="log" aria-live="off" tabindex="0"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive" hidden></div>
+
+  <script src="core/wcs.js"></script>
+  <script src="core/image.js"></script>
+  <script src="core/solver.js"></script>
+  <script src="core/categorie.js"></script>
+  <script src="core/palette.js"></script>
+  <script src="colors-ui.js"></script>
+  <script src="models/hii.js"></script>
+  <script src="models/dust.js"></script>
+  <script src="models/galaxy.js"></script>
+  <script src="models/clusters.js"></script>
+  <script src="models/planetary.js"></script>
+  <script src="models/starform.js"></script>
+  <script src="models/snr.js"></script>
+  <script src="models/stelle.js"></script>
+  <script src="models/distanze.js"></script>
+  <script src="models/studi.js"></script>
+  <script src="report/overlays.js"></script>
+  <script src="report/zoom.js"></script>
+  <script src="report/riquadri.js"></script>
+  <script src="report/gruppi.js"></script>
+  <script src="report/logo.js"></script>
+  <script src="report/viste.js"></script>
+  <script src="report/export.js"></script>
+  <script src="schede.js"></script>
+  <script src="guida.js"></script>
+  <script src="album3d.js"></script>
+  <script src="esplora.js"></script>
+  <script src="laboratorio.js"></script>
+  <script src="lucia.js"></script>
+  <script src="guida-lucia.js"></script>
+  <script src="nerd-guida-dati.js"></script>
+  <script src="nerd-guida.js"></script>
+  <script src="guida-avvio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
